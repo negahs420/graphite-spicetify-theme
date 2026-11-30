@@ -1,46 +1,39 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
 
-/* ==========================================================
-   Graphite — настройки (меняй здесь)
-   ========================================================== */
 :root {
-  --g-radius: 24px;          /* скругление панелей */
-  --g-radius-sm: 12px;       /* скругление обложек, строк, плиток */
-  --g-panel-alpha: 75%;      /* плотность стекла панелей */
-  --g-panel-blur: 28px;      /* размытие под стеклом */
-  --g-wall-dim: 0.30;        /* затемнение обоев */
-  --g-ring-glow: 25px;       /* засвет кольца у кнопок */
-  --g-ring-strength: 100%;   /* яркость засвета кольца */
-  --g-hover-color: #7a818c;  /* серый при наведении на плитки */
-  --g-hover-alpha: 26%;      /* сила серого при наведении */
-  --g-cover-time: 0.5s;      /* длительность увеличения обложки в плеере */
-  --g-cover-x1: 0.33;        /* кривая увеличения cubic-bezier(x1, 1, x2, 1): чем больше x1, тем плавнее старт */
-  --g-cover-x2: 0.68;        /* чем меньше x2, тем длиннее мягкий хвост в конце */
-  --g-cover-glow: 1s;        /* время появления/угасания свечения обложки */
-  --g-cover-scale: 2.4;      /* во сколько раз увеличивается обложка */
+  --g-radius: 24px;
+  --g-radius-sm: 12px;
+  --g-panel-alpha: 75%;
+  --g-panel-blur: 28px;
+  --g-wall-dim: 0.30;
+  --g-ring-glow: 25px;
+  --g-ring-strength: 100%;
+  --g-hover-color: #7a818c;
+  --g-hover-alpha: 26%;
+  --g-cover-time: 0.5s;
+  --g-cover-x1: 0.33;
+  --g-cover-x2: 0.68;
+  --g-cover-glow: 1s;
+  --g-cover-scale: 2.4;
   --g-acc: var(--spice-button);
   --g-font: "Inter", system-ui, sans-serif;
 }
 
-/* ---------- шрифт ---------- */
 body, button, input, .encore-text {
   font-family: var(--g-font) !important;
 }
 
-/* ---------- обои на всё окно (без обрезки) ---------- */
 .Root__top-container {
   position: relative;
   isolation: isolate;
-  /* clip, а не hidden: подложка ::before выступает на 60px за окно, и hidden оставляет
-     контейнер прокручиваемым программно (фокус, scrollIntoView) — весь интерфейс
-     сдвигался влево, а справа оставался пустой отступ. clip не прокручивается вообще */
+
   overflow: clip;
   background:
     linear-gradient(rgba(0, 0, 0, var(--g-wall-dim)), rgba(0, 0, 0, var(--g-wall-dim))),
     url("./wallpaper.jpg") center / contain no-repeat,
     transparent !important;
 }
-/* поля по краям заполняем той же картинкой, растянутой и сильно размытой */
+
 .Root__top-container::before {
   content: "";
   position: absolute;
@@ -51,7 +44,6 @@ body, button, input, .encore-text {
   pointer-events: none;
 }
 
-/* ---------- стеклянные панели ---------- */
 .Root__nav-bar,
 .Root__main-view,
 .Root__right-sidebar,
@@ -63,7 +55,6 @@ body, button, input, .encore-text {
   overflow: hidden;
 }
 
-/* внутренние слои панелей делаем прозрачными, иначе стекло перекрыто */
 .Root__nav-bar *:not(img):not(button):not([role="button"]):not([data-encore-id="chip"]):not([data-encore-id="chip"] *),
 .main-view-container,
 .main-view-container__scroll-node,
@@ -81,28 +72,22 @@ body, button, input, .encore-text {
   background-image: none !important;
 }
 
-/* плеер — отдельная стеклянная панель с отступами, как остальные */
 .Root__now-playing-bar {
   margin: 0 0 8px 0 !important;
   padding: 0 12px !important;
   box-sizing: border-box;
 }
 
-/* шапка страницы, которая появляется при прокрутке (название + play):
-   Spotify сам плавно проявляет её по мере прокрутки, мы только делаем её
-   стеклянной — иначе сквозь неё видны уехавшие под неё треки и кнопки */
 .main-topBar-background {
   background-color: color-mix(in srgb, var(--spice-main) 92%, transparent) !important;
   background-image: none !important;
   backdrop-filter: blur(var(--g-panel-blur)) saturate(150%);
 }
 
-/* верхняя полоса глобальной навигации — без фона, видны обои */
 .Root__globalNav {
   background: transparent !important;
 }
 
-/* ---------- скругления ---------- */
 [data-encore-id="card"],
 .main-card-card,
 .main-yourLibraryX-listItem,
@@ -112,29 +97,25 @@ body, button, input, .encore-text {
 .cover-art {
   border-radius: var(--g-radius-sm) !important;
 }
-/* контейнер картинки карточки: плашки и значки, лежащие поверх обложки (например
-   «Микс дня»), не обрезались и торчали прямыми углами — обрезаем по радиусу карточки */
+
 .main-card-imageContainer {
   border-radius: var(--g-radius-sm) !important;
   overflow: hidden;
 }
-/* слой-обёртка картинки: фон-заглушка (цвет обложки) нужен только пока картинка не
-   загрузилась, а потом на дробных координатах выглядывает по краю тонкой полоской */
+
 .main-cardImage-imageWrapper {
   border-radius: var(--g-radius-sm) !important;
 }
 .main-cardImage-imageWrapper:has(.main-image-loaded) {
   background-color: transparent !important;
 }
-/* строчная картинка оставляет под собой зазор высотой в строку — в нём просвечивал фон
-   контейнера тонкой полоской по нижнему краю обложки */
+
 .main-card-imageContainer img,
 .main-card-imageContainer .main-image-image {
   display: block;
   vertical-align: top;
 }
 
-/* ---------- кнопки: объём + кольцо с засветом при наведении ---------- */
 [data-testid="control-button-playpause"],
 [data-testid="control-button-skip-back"],
 [data-testid="control-button-skip-forward"],
@@ -155,19 +136,14 @@ body, button, input, .encore-text {
     0 0 0 2px var(--g-acc),
     0 0 var(--g-ring-glow) color-mix(in srgb, var(--g-acc) var(--g-ring-strength), transparent) !important;
 }
-/* кнопки play на карточках и плитках: Spotify прячет их через opacity,
-   поэтому тень даём только когда кнопка видна (при наведении на карточку),
-   иначе на каждой плитке остаётся тёмный кружок-призрак */
+
 [data-encore-id="card"]:hover [data-testid="play-button"],
 .view-homeShortcutsGrid-shortcut:hover [data-testid="play-button"],
 .main-card-card:hover .main-playButton-PlayButton {
   border-radius: 50% !important;
   box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.4), 0 3px 6px rgba(0, 0, 0, 0.45) !important;
 }
-/* кнопки play — цвет акцента вместо родного зелёного.
-   Цвет основной кнопки Spotify берёт из переменных набора encore-bright-accent-set,
-   причём цвет при наведении и нажатии там зашит зелёным (#3be477 / #1abc54) —
-   переопределяем все варианты */
+
 .encore-bright-accent-set {
   --background-base: var(--g-acc) !important;
   --background-highlight: color-mix(in srgb, var(--g-acc) 85%, white) !important;
@@ -186,19 +162,18 @@ body, button, input, .encore-text {
   border-radius: 50% !important;
   transition: box-shadow 0.2s ease !important;
 }
-/* кольцо при наведении на саму кнопку — прямо на кружке, без слоя эффектов,
-   поэтому оно двигается вместе с кнопкой и не запаздывает */
+
 [data-testid="play-button"]:hover > span,
 .main-playButton-PlayButton:hover > span {
   box-shadow:
     0 0 0 2px var(--g-acc),
     0 0 var(--g-ring-glow) color-mix(in srgb, var(--g-acc) var(--g-ring-strength), transparent) !important;
 }
-/* на узких плитках быстрого доступа кнопку play убираем совсем */
+
 .view-homeShortcutsGrid-PlayButtonContainer {
   display: none !important;
 }
-/* убираем родное увеличение кнопок при наведении — от него значок дёргается */
+
 [data-testid="control-button-playpause"]:hover,
 [data-testid="control-button-playpause"]:hover > *,
 .main-playButton-PlayButton:hover,
@@ -206,7 +181,6 @@ body, button, input, .encore-text {
   transform: none !important;
 }
 
-/* shuffle: первая кнопка в .player-controls__left (у неё нет data-testid; у Previous он есть) */
 [data-testid="control-button-shuffle"],
 [data-testid="control-button-repeat"],
 .player-controls__left > button:first-child:not([data-testid]) {
@@ -237,8 +211,6 @@ body, button, input, .encore-text {
     drop-shadow(0 0 10px color-mix(in srgb, var(--g-acc) 70%, transparent));
 }
 
-/* кнопка громкости: нормальный круг 32px с отступами, а не сжатый кружок
-   вплотную к соседним значкам и шкале */
 .volume-bar__icon-button {
   width: 32px !important;
   height: 32px !important;
@@ -252,7 +224,6 @@ body, button, input, .encore-text {
   flex-shrink: 0 !important;
 }
 
-/* ---------- плеер: выше, шкала сверху, крупные кнопки ---------- */
 .Root__now-playing-bar,
 .main-nowPlayingBar-nowPlayingBar {
   min-height: 112px !important;
@@ -305,8 +276,6 @@ body, button, input, .encore-text {
   fill: var(--spice-player) !important;
 }
 
-/* ---------- обложка в плеере: крупнее, плавное увеличение ---------- */
-/* Spotify обрезает обложку контейнерами с overflow:hidden — открываем их */
 .main-coverSlotCollapsed-container,
 .main-coverSlotCollapsed-navAltContainer,
 .main-nowPlayingWidget-coverArt {
@@ -315,7 +284,7 @@ body, button, input, .encore-text {
 .main-coverSlotCollapsed-container {
   z-index: 20;
 }
-/* панель плеера выше соседних панелей, чтобы увеличенная обложка была поверх них */
+
 .Root__now-playing-bar {
   z-index: 5;
 }
@@ -325,8 +294,7 @@ body, button, input, .encore-text {
   border-radius: var(--g-radius) !important;
   overflow: hidden !important;
   transform-origin: left bottom;
-  /* мягкое торможение в конце увеличения; яркость свечения (--gci) плавно растёт и гаснет
-     переходом, поэтому тень задана и в покое (с нулевой яркостью), а не только при наведении */
+
   transition:
     transform var(--g-cover-time) cubic-bezier(var(--g-cover-x1), 1, var(--g-cover-x2), 1),
     border-radius var(--g-cover-time) cubic-bezier(var(--g-cover-x1), 1, var(--g-cover-x2), 1),
@@ -349,19 +317,15 @@ body, button, input, .encore-text {
 .main-nowPlayingWidget-coverArtContainer .cover-art-image {
   background-color: transparent !important;
 }
-/* у самой картинки родной радиус 12px: после увеличения в 2.4 раза он (~29px) больше, чем
-   у контейнера (24px), и в углах проступал фон — скругляет только контейнер */
+
 .main-nowPlayingWidget-coverArtContainer .cover-art-image {
   border-radius: 0 !important;
 }
-/* тёмная плашка с кнопкой «развернуть», которую Spotify показывает поверх обложки при наведении */
+
 .main-coverSlotCollapsed-container .uI8OjYXA543RHAUd {
   display: none !important;
 }
-/* свечение вокруг увеличенной обложки: один цвет, но яркость на каждой из четырёх
-   сторон меняется сама со своим медленным периодом — переменное мерцание, а не
-   пульс всего целиком. Яркость стороны — зарегистрированные числа --gc* (их и
-   анимируют); --gci плавно включает свечение при наведении */
+
 @property --gca { syntax: "<number>"; inherits: false; initial-value: 0.5; }
 @property --gcb { syntax: "<number>"; inherits: false; initial-value: 0.5; }
 @property --gcc { syntax: "<number>"; inherits: false; initial-value: 0.5; }
@@ -389,19 +353,12 @@ body, button, input, .encore-text {
   overflow: visible !important;
 }
 
-/* ---------- шкалы: активная часть — линия-змейка ----------
-   Сама заливка шкалы рисуется как змейка: градиент цветов выбранной схемы
-   (--gsn-c0…c5 ставит graphite-snake.js), перелив оттенков и мерцание яркости теми же
-   анимациями (gsn-hue, gsn-pulse), размытое свечение вдоль линии. Без расширения — цвет
-   акцента без анимаций. Линию и свечение рисуют ::after и ::before шкалы вместо родных
-   слоёв заливки Spotify; в покое их ширина — проигранная часть, при наведении — до курсора:
-   растягиваются при заходе, сжимаются обратно при уходе, за курсором идут без отставания */
 .playback-bar,
 .volume-bar {
   --g-pb-grad: linear-gradient(90deg,
     var(--gsn-c0, var(--g-acc)), var(--gsn-c1, var(--g-acc)), var(--gsn-c2, var(--g-acc)),
     var(--gsn-c3, var(--g-acc)), var(--gsn-c4, var(--g-acc)), var(--gsn-c5, var(--g-acc)));
-  /* --g-pb-time — заход на шкалу, --g-pb-out — обратный ход при уходе мыши */
+
   --g-pb-time: 0.45s;
   --g-pb-out: 0.75s;
 }
@@ -412,7 +369,7 @@ body, button, input, .encore-text {
   --fg-color: var(--g-acc) !important;
   position: relative;
 }
-/* свечение выходит за линию на ~10px вверх и вниз — контейнеры шкалы его не режут */
+
 .playback-bar,
 .playback-bar .playback-progressbar-container,
 .playback-bar .playback-progressbar,
@@ -423,7 +380,7 @@ body, button, input, .encore-text {
 .volume-bar .progress-bar {
   overflow: visible !important;
 }
-/* родные слои заливки прячем — линию рисуют ::after / ::before */
+
 .playback-bar .x-progressBar-fillColor,
 .playback-bar .x-progressBar-progressFillColor,
 .volume-bar .x-progressBar-fillColor,
@@ -439,24 +396,23 @@ body, button, input, .encore-text {
   position: absolute;
   left: 0;
   top: 50%;
-  height: max(var(--gsn-w, 2px), 2px);   /* толщина — как у линии змейки (настройка «Толщина») */
+  height: max(var(--gsn-w, 2px), 2px);
   width: var(--progress-bar-transform, 0%);
   transform: translateY(-50%);
   pointer-events: none;
-  border-radius: 999px;  /* скруглённые концы и у начала, и у курсора */
+  border-radius: 999px;
   background-image: var(--g-pb-grad);
   filter: hue-rotate(var(--gsn-hr, 0deg)) brightness(var(--gsn-br, 1));
   transition: width var(--g-pb-out) ease-out;
 }
-/* свечение — как у змейки на карточках: та же линия в 3 раза толще, размытая на «Размытие
-   засвета», с яркостью «Яркость засвета»; уходит за край и в начале, и везде */
+
 .playback-bar .progress-bar::before,
 .volume-bar .progress-bar::before {
   height: calc(max(var(--gsn-w, 2px), 2px) * 3);
   filter: blur(var(--gsn-blur, 6px)) hue-rotate(var(--gsn-hr, 0deg)) brightness(var(--gsn-br, 1));
   opacity: var(--gsn-glow, 0.85);
 }
-/* перелив оттенков и мерцание — как у змейки; включены, пока включена змейка (режим не «выкл») */
+
 .playback-bar,
 .volume-bar {
   --g-pb-fx: none;
@@ -475,9 +431,7 @@ body.gsn-hover.gsn-noshift .volume-bar {
 .volume-bar .progress-bar::before {
   animation: var(--g-pb-fx);
 }
-/* наведение: ширина — до курсора (Spotify не обнуляет --hover-bar-transform при уходе мыши,
-   поэтому только в :hover); растягивание в момент захода — анимация g-pb-in
-   (только from: конечное значение берётся текущее, поэтому за курсором без отставания) */
+
 .playback-bar .progress-bar:hover::after,
 .volume-bar .progress-bar:hover::after,
 .playback-bar .progress-bar:hover::before,
@@ -493,22 +447,16 @@ body.gsn-hover.gsn-noshift .volume-bar {
   display: none !important;
 }
 
-/* ---------- чипы фильтров (медиатека и главная) ---------- */
 .main-yourLibraryX-filterArea [role="list"],
 .main-yourLibraryX-filterArea > div {
   gap: 6px !important;
 }
-/* кольцо и засвет при наведении рисует слой эффектов из graphite-snake.js.
-   Фон чипов не трогаем: у выбранного фильтра в медиатеке он непрозрачный,
-   и Spotify специально подсовывает под него соседние чипы */
+
 [data-encore-id="chip"] {
   border-radius: 999px !important;
   box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.4), 0 3px 6px rgba(0, 0, 0, 0.45);
 }
-/* обрезку тени под чипами снимает graphite-snake.js (функция unclipRow) */
-/* когда чипы не влезают, Spotify накрывает край ряда градиентом сплошного
-   цвета — на стекле это видно как тёмная полоса. Убираем его и вместо этого
-   растворяем сами чипы у края маской: под ними остаётся стекло */
+
 [class*="chip-group"]::before,
 [class*="chip-group"]::after {
   display: none !important;
@@ -523,7 +471,6 @@ body.gsn-hover.gsn-noshift .volume-bar {
   mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
 }
 
-/* ---------- строки медиатеки и плитки быстрого доступа ---------- */
 .main-yourLibraryX-listItem,
 .view-homeShortcutsGrid-shortcut,
 [data-testid="home-shortcut"] {
@@ -542,8 +489,7 @@ body.gsn-hover.gsn-noshift .volume-bar {
     inset 0 0 0 200px color-mix(in srgb, var(--g-hover-color) var(--g-hover-alpha), transparent),
     0 10px 22px rgba(0, 0, 0, 0.45) !important;
 }
-/* обложка в плитке быстрого доступа: скругляем только левые углы как у плитки
-   и убираем родную квадратную тень Spotify — от неё торчали углы */
+
 .view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-imageContainer,
 .view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-imageWrapper,
 .view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-imageWrapper img {
@@ -551,37 +497,28 @@ body.gsn-hover.gsn-noshift .volume-bar {
   box-shadow: none !important;
   overflow: hidden;
 }
-/* выбранная / играющая строка — подложка оттенком акцента */
+
 .main-yourLibraryX-listItem[aria-selected="true"],
 .main-yourLibraryX-listItem[aria-current="true"],
 .main-yourLibraryX-listItem[aria-current="page"] {
   background-color: color-mix(in srgb, var(--g-acc) 22%, transparent) !important;
 }
 
-/* ---------- карточки: подъём и тень при наведении ---------- */
 [data-encore-id="card"],
 .main-card-card {
   transition: transform 0.25s ease, background-color 0.25s ease !important;
 }
-/* тень подъёма рисует слой эффектов из graphite-snake.js */
+
 [data-encore-id="card"]:hover,
 .main-card-card:hover {
   transform: translateY(-4px);
   background-color: var(--spice-card) !important;
 }
-/* родная подложка Spotify (::after) проявлялась со своей скоростью и «росла»
-   изнутри — убираем её; цвет даёт сама карточка в той же transition, что и подъём */
+
 [data-encore-id="card"]::after {
   display: none !important;
 }
 
-/* ---------- карусели: место под подъём карточки ----------
-   Раньше запас дописывал JS (unclipRow) на наведении: переписывание overflow/padding
-   у обёртки [role="row"], ленты и contentArea заставляло ленту «довозить» себя
-   к ближайшей карточке (самопрокрутка, которой в оригинале нет) и блокировало
-   поток на ~130 мс. Теперь запас задан статически, обёртки получают его при создании.
-   Лента (overflow:auto по X) получает запас через padding с компенсирующим margin */
-/* полки-сетки («Ещё от артиста» и т.п.): тот же запас под подъём и тень */
 .main-shelf-shelfGrid { overflow: clip !important; overflow-clip-margin: 10px !important; padding-block: 10px !important; margin-block: -10px !important; }
 .search-searchCategory-categoryGrid [role="row"] {
   overflow: clip !important;
@@ -596,8 +533,6 @@ body.gsn-hover.gsn-noshift .volume-bar {
   margin-block: -10px !important;
 }
 
-/* плашка альбома на странице дискографии (список): родной плоский тёмный фон без
-   скруглений и обложка вплотную к верху — делаем как остальные плитки */
 .artist-artistDiscography-headerContainer {
   background-color: var(--spice-card) !important;
   border-radius: 16px;
@@ -605,18 +540,11 @@ body.gsn-hover.gsn-noshift .volume-bar {
   padding-top: 12px;
 }
 
-/* страница дискографии: две закреплённые полосы (родная верхняя с названием/play и
-   шапка с именем артиста). Без прокрутки обе прозрачны (виден серый фон панели),
-   с первого пикселя прокрутки (body.gsn-scrolled ставит graphite-snake.js) обе сразу
-   становятся одним и тем же стеклом, без переходов, прозрачности и тени между ними */
 body:not(.gsn-scrolled) .artist-artistDiscography-topBar {
   background-color: transparent !important;
   box-shadow: none !important;
 }
-/* одно стекло на обе полосы: рисуем его на ::before нижней полосы, вынесенном вверх на
-   высоту верхней (64px), у самих полос собственного фона нет — иначе на стыке видна
-   граница, потому что размытие считается для каждой отдельно. Верхняя полоса с
-   названием и play поднята выше стекла, чтобы оставаться видимой */
+
 body.gsn-scrolled .artist-artistDiscography-topBar {
   background: transparent !important;
   box-shadow: none !important;
@@ -631,7 +559,7 @@ body.gsn-scrolled .artist-artistDiscography-topBar {
   background-color: color-mix(in srgb, var(--spice-main) 82%, transparent);
   backdrop-filter: blur(var(--g-panel-blur)) saturate(150%);
   opacity: 0;
-  transition: opacity 0.12s ease-out; /* быстрый переход прозрачная → стекло */
+  transition: opacity 0.12s ease-out;
 }
 body.gsn-scrolled .artist-artistDiscography-topBar::before {
   opacity: 1;
@@ -644,15 +572,10 @@ body.gsn-scrolled .Root__main-view:has(.artist-artistDiscography-topBar) .main-t
   transition: none !important;
 }
 
-/* сетка альбомов артиста: верхний ряд стоял в ~7px под шапкой, а свечение змейки
-   и тень выходят за карточку на 10–14px и скрывались под шапкой */
 .artist-artistDiscography-cardGrid {
   padding-top: 16px;
 }
 
-/* ---------- полосы прокрутки: тонкие, скруглённые, цвет акцента ---------- */
-/* Spotify рисует их библиотекой OverlayScrollbars; размеры и цвета у неё задаются
-   переменными. Толщина ручки = --os-size − 2 × --os-padding-perpendicular */
 .os-scrollbar {
   --os-size: 10px;
   --os-padding-perpendicular: 3px;
@@ -670,8 +593,6 @@ body.gsn-scrolled .Root__main-view:has(.artist-artistDiscography-topBar) .main-t
   border-radius: 999px !important;
 }
 
-/* ---------- кнопки «назад / вперёд» по страницам и стрелки каруселей ----------
-   только значок цвета акцента, без подложки (как включённая кнопка повтора) */
 .main-globalNav-historyButtons button,
 .search-searchCategory-carouselButton button {
   color: var(--g-acc) !important;
@@ -681,10 +602,9 @@ body.gsn-scrolled .Root__main-view:has(.artist-artistDiscography-topBar) .main-t
 .search-searchCategory-carouselButton button svg {
   fill: currentColor !important;
 }
-/* уголки «назад / вперёд» — залитая фигура; обводка того же цвета утолщает линии
-   (толщина = обводка поверх родной формы), скруглённые концы */
+
 .main-globalNav-historyButtons button svg {
-  transform: scale(1.4);   /* крупнее: выше и шире, обводка масштабируется вместе */
+  transform: scale(1.4);
 }
 .main-globalNav-historyButtons button svg path {
   stroke: currentColor;
@@ -696,7 +616,7 @@ body.gsn-scrolled .Root__main-view:has(.artist-artistDiscography-topBar) .main-t
 .search-searchCategory-carouselButton button:hover {
   color: color-mix(in srgb, var(--g-acc) 80%, white) !important;
 }
-/* нельзя пойти назад/вперёд — значок приглушён */
+
 .main-globalNav-historyButtons button[disabled],
 .main-globalNav-historyButtons button[aria-disabled="true"] {
   opacity: 0.35;

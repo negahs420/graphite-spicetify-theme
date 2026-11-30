@@ -1,6 +1,5 @@
 // NAME: Graphite Snake
-// DESCRIPTION: Слой эффектов Graphite (змейка, кольца, тени) поверх окна + настройки в меню профиля
-// VERSION: 1.10.89
+// VERSION: 1.10.90
 
 (function graphiteSnake() {
   if (!window.Spicetify || !Spicetify.Menu || !Spicetify.PopupModal || !Spicetify.LocalStorage || !document.body) {
@@ -8,7 +7,7 @@
     return;
   }
 
-  const SCRIPT_VERSION = "1.10.89";
+  const SCRIPT_VERSION = "1.10.90";
   const STORE_KEY = "graphite-snake:settings";
 
   const SCHEMES = {
@@ -30,33 +29,31 @@
 
   const DEFAULTS = {
     mode: "hover",          // hover | off
-    hold: true,             // замкнуть кольцо и мерцать
+    hold: true,
     scheme: "default",
     c1: "#ff5e5e", c2: "#f9f871", c3: "#5ec8ff",
-    shift: true,            // перелив оттенков
-    speed: 1,               // с, полный цикл (обход + втягивание)
+    shift: true,
+    speed: 1,
     width: 1.5,             // px
     glow: 85,               // %
     blur: 6,                // px
-    hue: 3,                 // с, круг перелива
-    pulseSpeed: 5.35,       // с
+    hue: 3,
+    pulseSpeed: 5.35,
     pulseMin: 25,           // %
     pulseMax: 140,          // %
-    delay: 90,              // мс до запуска
-    thr: 300,               // px/s, быстрее — пролёт
-    // настройки темы (перекрывают :root из user.css)
-    tRadius: 24,            // px, скругление панелей
-    tRadiusSm: 12,          // px, скругление обложек и плиток
-    tPanel: 75,             // %, плотность стекла
-    tBlur: 28,              // px, размытие под стеклом
-    tDim: 30,               // %, затемнение обоев
-    tRingGlow: 25,          // px, засвет кольца кнопок
-    tRingStrength: 100,     // %, яркость засвета кольца
-    tHoverColor: "#7a818c", // серый при наведении на плитки
-    tHoverAlpha: 26,        // %, сила серого
+    delay: 90,
+    thr: 300,
+    tRadius: 24,
+    tRadiusSm: 12,
+    tPanel: 75,
+    tBlur: 28,
+    tDim: 30,
+    tRingGlow: 25,
+    tRingStrength: 100,
+    tHoverColor: "#7a818c",
+    tHoverAlpha: 26,
   };
 
-  // какие элементы получают змейку при наведении
   const SNAKE_SEL = "[data-encore-id=\"card\"], .main-card-card, .main-yourLibraryX-listItem, .view-homeShortcutsGrid-shortcut, [data-testid=\"home-shortcut\"], [class*=\"PromotionDefaultNative-module_card-container\"], .main-home-content [class*=\"-box--interactive\"]";
 
   let cfg = load();
@@ -75,7 +72,6 @@
     Spicetify.LocalStorage.set(STORE_KEY, JSON.stringify(cfg));
   }
 
-  // ---------- стили ----------
   const style = document.createElement("style");
   style.id = "graphite-snake-style";
   style.textContent = `
@@ -84,11 +80,7 @@
 
 #gsn-layer { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
 .gsn-clip { position: fixed; overflow: hidden; pointer-events: none; }
-/* слой внутри прокручиваемой области: едет вместе с содержимым без задержки,
-   z-index 0 — ниже липких шапок Spotify (у них 1–3) */
-/* по горизонтали обрезаем по ширине области: эффект на крайней карточке, выступающий
-   за край, иначе создаёт горизонтальную прокрутку и Spotify перерисовывает всё
-   (долгая задача ~700 мс, мигание картинок) */
+
 .gsn-scroll-layer { position: absolute; left: 0; top: 0; width: 100%; height: 0; overflow-x: clip; overflow-y: visible; pointer-events: none; z-index: 0; }
 .gsn-fx { position: absolute; pointer-events: none; }
 .gsn-svg {
@@ -126,7 +118,6 @@ body.gsn-hover.gsn-hold .gsn-snake > .gsn-svg {
 body.gsn-noshift .gsn-svg { animation: none; }
 body.gsn-noshift.gsn-hover.gsn-hold .gsn-snake > .gsn-svg { animation: gsn-pulse var(--gsn-pulse) ease-in-out var(--gsn-draw) infinite; }
 
-/* кольцо с засветом (чипы, кнопки play) и тень подъёма карточки */
 .gsn-ring {
   animation: gsn-fade 0.2s ease forwards;
   opacity: 0;
@@ -149,8 +140,6 @@ body.gsn-noshift.gsn-hover.gsn-hold .gsn-snake > .gsn-svg { animation: gsn-pulse
 @keyframes gsn-pulse { 0%, 100% { --gsn-br: var(--gsn-pmax); } 50% { --gsn-br: var(--gsn-pmin); } }
 @keyframes gsn-hue { 0% { --gsn-hr: 0deg; } 100% { --gsn-hr: 360deg; } }
 
-/* полосы прокрутки видны только пока идёт прокрутка (и при наведении на саму полосу,
-   чтобы её можно было схватить); класс gsn-scrolling ставит скрипт по событиям прокрутки */
 html.gsn-autohide .os-scrollbar { opacity: 0; transition: opacity 0.25s ease; }
 html.gsn-autohide.gsn-scrolling .os-scrollbar,
 html.gsn-autohide .os-scrollbar:hover,
@@ -174,7 +163,6 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
 `;
   document.head.appendChild(style);
 
-  // ---------- применение настроек ----------
   function apply() {
     const root = document.documentElement.style;
     root.setProperty("--gsn-w", cfg.width + "px");
@@ -210,7 +198,6 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
     refreshAll();
   }
 
-  // ---------- SVG-контур ----------
   const SVG_NS = "http://www.w3.org/2000/svg";
   let uid = 0;
 
@@ -232,25 +219,14 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
     return svg;
   }
 
-  // ---------- слой эффектов ----------
-  // Эффекты (змейка, кольца, тени) не встраиваются в элементы Spotify, а рисуются
-  // в отдельном слое в координатах нужного элемента, поэтому контейнеры с обрезкой
-  // и затемнением краёв на них не влияют.
-  //  • Если элемент лежит в большой прокручиваемой области (главная, медиатека,
-  //    страницы), слой кладётся прямо в неё: он прокручивается вместе с содержимым
-  //    (без запаздывания) и оказывается под липкими шапками.
-  //  • Иначе (чипы в шапках) — общий слой поверх окна, обрезанный по панели.
   const PANEL = ".Root__nav-bar, .Root__main-view, .Root__right-sidebar, .Root__now-playing-bar, .Root__globalNav";
-  const RING_SEL = '[data-encore-id="chip"]'; // кольцо play на плитках рисует CSS — так оно не запаздывает
+  const RING_SEL = '[data-encore-id="chip"]';
   const SHADOW_SEL = '[data-encore-id="card"], .main-card-card';
-  // липкие шапки, под которые уезжает содержимое: эффекты под ними срезаем
   const STICKY_SEL = ".main-topBar-container, .main-home-filterChipsContainer, .main-trackList-trackListHeader, .artist-artistDiscography-topBar";
 
   function stickyLimit(sc) {
     const panel = sc.closest(PANEL) || document;
     const sr = sc.getBoundingClientRect();
-    // шапки идут цепочкой: верхняя полоса у самого верха, под ней — шапка страницы
-    // (на дискографии она на 64px ниже), под ней — шапка списка треков
     const bars = [...panel.querySelectorAll(STICKY_SEL)].map((el) => el.getBoundingClientRect())
       .filter((b) => b.height > 0 && b.right > sr.left && b.left < sr.right)
       .sort((x, y) => x.top - y.top);
@@ -261,16 +237,12 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
     return lim;
   }
 
-  // Чипы, наложенные друг на друга (так Spotify прячет подфильтры под выбранный
-  // фильтр в медиатеке): кольцо рисуется у всей группы, а у каждого кольца вырезаются
-  // формы остальных чипов группы — получается один общий контур вокруг обоих
   function pill(x, y, w, h, rad) {
     const r = Math.min(rad, h / 2, w / 2);
     return `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}` +
       `A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}` +
       `V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
   }
-  // чип и чипы рядом, которые его перекрывают (или он их)
   function chipGroup(host) {
     const scope = host.parentElement && host.parentElement.parentElement && host.parentElement.parentElement.parentElement;
     const r = host.getBoundingClientRect();
@@ -303,11 +275,6 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
 
   const scrollLayers = new WeakMap();
 
-  // Ищем ближайшую область, которая реально прокручивается по вертикали
-  // (содержимое выше видимой части). Карусели прокручиваются только вбок —
-  // по вертикали у них прокручивать нечего, их пропускаем. Раньше область
-  // выбиралась по размеру относительно плитки, и огромные плитки (почти во всю
-  // высоту страницы) её не находили и уходили в слой поверх окна с запаздыванием
   function scrollerOf(host) {
     for (let n = host.parentElement; n && n !== document.body; n = n.parentElement) {
       if (n.matches(PANEL)) return null;
@@ -329,9 +296,6 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
     return l;
   }
 
-  // чип, лежащий в прокручиваемом содержимом страницы (например «Музыка» на странице
-  // артиста), рисуем в слое области прокрутки: он едет вместе с чипом без запаздывания.
-  // Чипы в боковой панели и закреплённые ряды (липкие предки) остаются в слое поверх окна
   function chipScroller(host) {
     const sc = scrollerOf(host);
     if (!sc) return null;
@@ -432,8 +396,7 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
     fxs.forEach((fx) => { fx.w = -1; place(fx); });
   }
 
-  // ---------- наведение ----------
-  let curHost = null;    // плитка под курсором (кандидат на змейку)
+  let curHost = null;
   let snakeFx = null;
   let ringFxs = [];
   let shadowFx = null;
@@ -450,7 +413,6 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
   function updateHover(target, speed, now) {
     const t = target && target.closest ? target : null;
 
-    // кольцо: чип или кнопка play
     const ringHost = t ? t.closest(RING_SEL) : null;
     const group = ringHost ? chipGroup(ringHost) : [];
     if (group.length !== ringFxs.length || group.some((h, i) => h !== ringFxs[i].host)) {
@@ -458,7 +420,6 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
       ringFxs = group.map((h) => makeFx(h, "chip", group));
     }
 
-    // тень подъёма карточки
     const shHost = t ? t.closest(SHADOW_SEL) : null;
     if (!shadowFx || shadowFx.host !== shHost) {
       dropFx(shadowFx); shadowFx = null;
@@ -467,7 +428,6 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
       }
     }
 
-    // змейка
     if (cfg.mode !== "hover") return;
     const host = t ? t.closest(SNAKE_SEL) : null;
     if (host !== curHost) {
@@ -500,8 +460,7 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
     updateHover(e.target, speed, now);
   }, { passive: true });
 
-  // идёт прокрутка → html.gsn-scrolling (полосы прокрутки показываются, потом гаснут)
-  const SCROLLBAR_HIDE_MS = 900; // через сколько после остановки прокрутки полоса гаснет
+  const SCROLLBAR_HIDE_MS = 900;
   document.documentElement.classList.add("gsn-autohide");
   let scrollTimer = 0;
   document.addEventListener("scroll", () => {
@@ -511,24 +470,18 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
     scrollTimer = setTimeout(() => c.remove("gsn-scrolling"), SCROLLBAR_HIDE_MS);
   }, { passive: true, capture: true });
 
-  // страница прокручена → body.gsn-scrolled: по нему CSS делает верхнюю полосу плотной.
-  // Класс меняется только при пересечении порога, а не на каждое событие, и сбрасывается
-  // при смене страницы (иначе на новой странице полоса осталась бы плотной в самом верху)
   document.addEventListener("scroll", (e) => {
     const t = e.target;
     if (!t || t.nodeType !== 1 || !t.firstElementChild || !t.firstElementChild.classList.contains("main-view-container__scroll-node-child")) return;
     document.body.classList.toggle("gsn-scrolled", t.scrollTop > 1);
   }, { passive: true, capture: true });
   try {
-    // Spotify обновляет состояние истории и при прокрутке (запоминает позицию), поэтому
-    // сбрасываем только когда поменялся адрес страницы
     let path = Spicetify.Platform.History.location.pathname;
     Spicetify.Platform.History.listen((loc) => {
       if (loc.pathname !== path) { path = loc.pathname; document.body.classList.remove("gsn-scrolled"); }
     });
-  } catch (e) { /* без сброса при навигации */ }
+  } catch (e) {  }
 
-  // при прокрутке под неподвижным курсором оказывается другой элемент
   document.addEventListener("scroll", () => {
     if (!last) return;
     updateHover(document.elementFromPoint(last.x, last.y), Infinity, performance.now());
@@ -544,37 +497,23 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
     }
   });
 
-  // ---------- ряды чипов и карусели: снимаем обрезку ----------
-  // Ряд чипов и лента карточек лежат в контейнерах, которые обрезают всё за
-  // своими краями: у чипов срезается тень, у карточки — верх, когда она
-  // приподнимается при наведении. Идём от элемента вверх до большой области
-  // прокрутки страницы и проверяем каждый контейнер: режет ли он (overflow или
-  // встроенная оптимизация отрисовки contain/content-visibility) и хватает ли
-  // ему места сверху и снизу. Если не хватает:
-  //  • просто обрезает → разрешаем рисовать за краем (overflow-clip-margin);
-  //  • прокручивается → запас padding сверху/снизу + такой же отрицательный
-  //    margin; если раскладка сдвинулась — откатываем.
   const CHIP_PAD = 10;
   function unclipRow(el, PAD = CHIP_PAD) {
     const r = el.getBoundingClientRect();
     if (!r.height) return;
     const stop = scrollerOf(el);
-    // проход 1: только чтение (иначе каждая запись стиля заставляет браузер
-    // пересчитывать раскладку при следующем замере — на странице с каруселями
-    // это давало зависания по 100–400 мс при первом наведении на ряд)
     const todo = [];
     for (let n = el.parentElement; n && n !== stop && n !== document.body; n = n.parentElement) {
       if (n.matches(PANEL)) break;
       if (n.dataset.gsnRow) continue;
       const cs = getComputedStyle(n);
-      // запас уже задан в user.css (overflow:clip + overflow-clip-margin) — ничего не пишем
       const cm = /([\d.]+)px/.exec(cs.overflowClipMargin || "");
       if (cs.overflowX === "clip" && cs.overflowY === "clip" && cm && parseFloat(cm[1]) >= PAD) continue;
       const clipsOverflow = !(cs.overflowX === "visible" && cs.overflowY === "visible");
       const paintContain = /paint|strict|content/.test(cs.contain || "") || cs.contentVisibility === "auto";
       if (!clipsOverflow && !paintContain) continue;
       const a = n.getBoundingClientRect();
-      if (a.top <= r.top - PAD && a.bottom >= r.bottom + PAD) continue; // места хватает
+      if (a.top <= r.top - PAD && a.bottom >= r.bottom + PAD) continue;
       todo.push({
         n, clipsOverflow, paintContain,
         scrolls: /auto|scroll/.test(cs.overflowX + cs.overflowY),
@@ -584,7 +523,6 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
       });
     }
     if (!todo.length) return;
-    // проход 2: только запись
     const before = el.getBoundingClientRect();
     todo.forEach((t) => {
       const n = t.n;
@@ -601,7 +539,6 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
       n.style.setProperty("margin-top", (t.mt - PAD) + "px", "important");
       n.style.setProperty("margin-bottom", (t.mb - PAD) + "px", "important");
     });
-    // проход 3: один замер; если раскладка сдвинулась — откатываем прокручиваемые
     const after = el.getBoundingClientRect();
     if (Math.abs(after.top - before.top) > 0.5 || Math.abs(after.left - before.left) > 0.5) {
       todo.forEach((t) => {
@@ -619,13 +556,10 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
       unclipRow(c);
     });
   }
-  // запас под тень чипа считаем в следующем кадре после их появления, а не через 300 мс:
-  // иначе ряд заметно «дорисовывается» с запозданием после перехода
   new MutationObserver(() => { if (!rowTimer) rowTimer = requestAnimationFrame(scanRows); })
     .observe(document.body, { childList: true, subtree: true });
   scanRows();
 
-  // ---------- окно настроек ----------
   function openSettings() {
     const wrap = document.createElement("div");
     wrap.className = "gsn-modal";
@@ -682,29 +616,29 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
       return row(label, i, v);
     };
 
-    sec("Тема");
-    range("Скругление панелей", "tRadius", 0, 32, 1, " px");
-    range("Скругление обложек", "tRadiusSm", 0, 24, 1, " px");
-    range("Плотность стекла", "tPanel", 20, 100, 5, "%");
-    range("Размытие под стеклом", "tBlur", 0, 40, 1, " px");
-    range("Затемнение обоев", "tDim", 0, 80, 2, "%");
-    range("Засвет кольца кнопок", "tRingGlow", 0, 30, 1, " px");
-    range("Яркость кольца", "tRingStrength", 0, 100, 2, "%");
+    sec("Theme");
+    range("Panel corner radius", "tRadius", 0, 32, 1, " px");
+    range("Cover corner radius", "tRadiusSm", 0, 24, 1, " px");
+    range("Glass opacity", "tPanel", 20, 100, 5, "%");
+    range("Glass blur", "tBlur", 0, 40, 1, " px");
+    range("Wallpaper dimming", "tDim", 0, 80, 2, "%");
+    range("Button ring glow", "tRingGlow", 0, 30, 1, " px");
+    range("Ring brightness", "tRingStrength", 0, 100, 2, "%");
     const hc = document.createElement("input");
     hc.type = "color"; hc.value = cfg.tHoverColor;
     hc.addEventListener("input", () => { cfg.tHoverColor = hc.value; save(); apply(); });
-    row("Цвет при наведении", hc);
-    range("Сила цвета при наведении", "tHoverAlpha", 0, 80, 2, "%");
+    row("Hover color", hc);
+    range("Hover color strength", "tHoverAlpha", 0, 80, 2, "%");
 
-    sec("Змейка: поведение");
-    select("Режим", "mode", [["hover", "при наведении"], ["off", "выкл"]]);
-    check("Держать кольцо и мерцать", "hold");
-    range("Задержка запуска", "delay", 0, 1000, 10, " мс");
-    range("Порог скорости мыши", "thr", 20, 1500, 10, " px/s");
-    range("Длительность цикла", "speed", 0.5, 10, 0.05, " с");
+    sec("Snake: behavior");
+    select("Mode", "mode", [["hover", "on hover"], ["off", "off"]]);
+    check("Keep ring and flicker", "hold");
+    range("Start delay", "delay", 0, 1000, 10, " ms");
+    range("Mouse speed threshold", "thr", 20, 1500, 10, " px/s");
+    range("Cycle duration", "speed", 0.5, 10, 0.05, " s");
 
-    sec("Змейка: цвет");
-    select("Схема", "scheme", Object.keys(SCHEMES).map((k) => [k, k]));
+    sec("Snake: color");
+    select("Scheme", "scheme", Object.keys(SCHEMES).map((k) => [k, k]));
     const colorsBox = document.createElement("div");
     colorsBox.className = "gsn-colors";
     ["c1", "c2", "c3"].forEach((k) => {
@@ -713,25 +647,25 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
       c.addEventListener("input", () => { cfg[k] = c.value; save(); apply(); });
       colorsBox.appendChild(c);
     });
-    const customRow = row("Свои цвета", colorsBox);
+    const customRow = row("Custom colors", colorsBox);
     const refreshCustom = () => { customRow.style.display = cfg.scheme === "Custom" ? "" : "none"; };
     refreshCustom();
-    check("Перелив оттенков", "shift");
-    range("Скорость перелива", "hue", 0.5, 10, 0.1, " с");
+    check("Hue shift", "shift");
+    range("Hue shift period", "hue", 0.5, 10, 0.1, " s");
 
-    sec("Змейка: вид");
-    range("Толщина", "width", 1, 6, 0.5, " px");
-    range("Яркость засвета", "glow", 0, 100, 5, "%");
-    range("Размытие засвета", "blur", 0, 10, 0.5, " px");
+    sec("Snake: look");
+    range("Thickness", "width", 1, 6, 0.5, " px");
+    range("Glow brightness", "glow", 0, 100, 5, "%");
+    range("Glow blur", "blur", 0, 10, 0.5, " px");
 
-    sec("Змейка: мерцание");
-    range("Длительность", "pulseSpeed", 0.3, 10, 0.05, " с");
-    range("Минимум яркости", "pulseMin", 0, 100, 5, "%");
-    range("Максимум яркости", "pulseMax", 100, 250, 5, "%");
+    sec("Snake: flicker");
+    range("Duration", "pulseSpeed", 0.3, 10, 0.05, " s");
+    range("Min brightness", "pulseMin", 0, 100, 5, "%");
+    range("Max brightness", "pulseMax", 100, 250, 5, "%");
 
     const reset = document.createElement("button");
     reset.className = "gsn-reset";
-    reset.textContent = "Сбросить по умолчанию";
+    reset.textContent = "Reset to defaults";
     reset.addEventListener("click", () => {
       cfg = Object.assign({}, DEFAULTS);
       save(); apply();
@@ -740,10 +674,10 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
     });
     wrap.appendChild(reset);
 
-    Spicetify.PopupModal.display({ title: "Graphite — настройки", content: wrap, isLarge: true });
+    Spicetify.PopupModal.display({ title: "Graphite — settings", content: wrap, isLarge: true });
   }
 
-  new Spicetify.Menu.Item("Graphite: настройки", false, openSettings).register();
+  new Spicetify.Menu.Item("Graphite: settings", false, openSettings).register();
 
   apply();
 })();
