@@ -23,7 +23,7 @@ A dark "glass" theme: blurred translucent panels over a wallpaper, rounded cards
 
 The theme works without the extension, but then there is no snake, no rings on chips and no settings window.
 
-## Manual installation
+## Manual installation (Linux / macOS)
 
 ```bash
 CFG="${SPICETIFY_CONFIG:-$HOME/.config/spicetify}"
@@ -38,6 +38,24 @@ spicetify apply
 ```
 
 Settings: profile menu → **"Graphite: settings"** (corner radii, glass, wallpaper dimming, snake colours and behaviour).
+
+## Manual installation (Windows, PowerShell)
+
+Run from the repository folder:
+
+```powershell
+$CFG = "$env:APPDATA\spicetify"
+New-Item -ItemType Directory -Force "$CFG\Themes", "$CFG\Extensions" | Out-Null
+Copy-Item -Recurse -Force Themes\Graphite "$CFG\Themes\"
+Copy-Item -Force Extensions\graphite-snake.js "$CFG\Extensions\"
+
+spicetify config current_theme Graphite color_scheme graphite
+spicetify config inject_css 1 replace_colors 1 overwrite_assets 1
+spicetify config extensions graphite-snake.js
+spicetify apply
+```
+
+> The theme was developed and tested on Linux (Spotify Flatpak). On Windows and macOS the top bar and the window buttons may look different; please report issues.
 
 ## Wallpaper
 
