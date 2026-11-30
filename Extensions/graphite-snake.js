@@ -1,5 +1,5 @@
 // NAME: Graphite Snake
-// VERSION: 1.10.90
+// VERSION: 1.10.91
 
 (function graphiteSnake() {
   if (!window.Spicetify || !Spicetify.Menu || !Spicetify.PopupModal || !Spicetify.LocalStorage || !document.body) {
@@ -7,7 +7,7 @@
     return;
   }
 
-  const SCRIPT_VERSION = "1.10.90";
+  const SCRIPT_VERSION = "1.10.91";
   const STORE_KEY = "graphite-snake:settings";
 
   const SCHEMES = {
@@ -144,22 +144,75 @@ html.gsn-autohide .os-scrollbar { opacity: 0; transition: opacity 0.25s ease; }
 html.gsn-autohide.gsn-scrolling .os-scrollbar,
 html.gsn-autohide .os-scrollbar:hover,
 html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s linear; }
-.gsn-modal { display: flex; flex-direction: column; gap: 14px; font-size: 14px; }
-.gsn-row { display: grid; grid-template-columns: 190px 1fr 64px; align-items: center; gap: 12px; }
-.gsn-row input[type=range] { width: 100%; accent-color: var(--spice-button); }
-.gsn-row select, .gsn-row textarea {
-  background: var(--spice-highlight); color: var(--spice-text);
-  border: 1px solid var(--spice-misc); border-radius: 8px; padding: 6px 8px; font: inherit;
+/* ---------- settings window ---------- */
+.gsn-modal { display: flex; flex-direction: column; gap: 16px; font-size: 14px; color: var(--spice-text); min-width: 0; }
+.gsn-tabs { display: flex; gap: 8px; }
+.gsn-tab {
+  padding: 8px 18px; border-radius: 999px; border: 0; cursor: pointer; font: inherit; font-weight: 600;
+  background: var(--spice-highlight); color: var(--spice-subtext); transition: background 0.15s, color 0.15s;
 }
-.gsn-row textarea { grid-column: 2 / 4; min-height: 56px; font-size: 12px; }
-.gsn-val { color: var(--spice-subtext); text-align: right; font-variant-numeric: tabular-nums; }
+.gsn-tab:hover { color: var(--spice-text); }
+.gsn-tab.gsn-on { background: var(--spice-button); color: var(--spice-main); }
+.gsn-panel { display: none; flex-direction: column; gap: 14px; max-height: 58vh; overflow-y: auto; padding-right: 6px; }
+.gsn-panel.gsn-on { display: flex; }
+.gsn-card {
+  display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 12px; border-radius: 14px;
+  background: color-mix(in srgb, var(--spice-highlight) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--spice-text) 8%, transparent);
+}
+.gsn-sec { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--spice-subtext); margin-bottom: 6px; }
+.gsn-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) 64px; align-items: center; gap: 14px; padding: 7px 0; }
+.gsn-row + .gsn-row { border-top: 1px solid color-mix(in srgb, var(--spice-text) 6%, transparent); }
+.gsn-lab { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.gsn-lab b { font-weight: 500; }
+.gsn-lab small { color: var(--spice-subtext); font-size: 12px; line-height: 1.35; }
+.gsn-ctl { grid-column: 2 / 4; display: flex; align-items: center; min-width: 0; }
+.gsn-row.gsn-has-val .gsn-ctl { grid-column: 2; }
+.gsn-val {
+  justify-self: end; min-width: 54px; text-align: center; padding: 3px 8px; border-radius: 8px; font-size: 12px;
+  color: var(--spice-text); background: color-mix(in srgb, var(--spice-main) 60%, transparent); font-variant-numeric: tabular-nums;
+}
+.gsn-row input[type=range] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 4px; outline: none; cursor: pointer;
+  background: color-mix(in srgb, var(--spice-text) 18%, transparent);
+}
+.gsn-row input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--spice-button);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--spice-button) 22%, transparent); transition: box-shadow 0.15s;
+}
+.gsn-row input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 6px color-mix(in srgb, var(--spice-button) 30%, transparent); }
+.gsn-row select {
+  width: 100%; background: var(--spice-main); color: var(--spice-text); font: inherit; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--spice-text) 15%, transparent); border-radius: 10px; padding: 7px 10px;
+}
+.gsn-row input[type=checkbox] {
+  -webkit-appearance: none; appearance: none; width: 38px; height: 22px; border-radius: 999px; position: relative; cursor: pointer;
+  background: color-mix(in srgb, var(--spice-text) 22%, transparent); transition: background 0.15s; flex: none;
+}
+.gsn-row input[type=checkbox]::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--spice-text); transition: transform 0.15s, background 0.15s;
+}
+.gsn-row input[type=checkbox]:checked { background: var(--spice-button); }
+.gsn-row input[type=checkbox]:checked::after { transform: translateX(16px); background: var(--spice-main); }
 .gsn-colors { display: flex; gap: 8px; }
-.gsn-colors input { width: 40px; height: 28px; border: 0; background: none; padding: 0; }
-.gsn-sec { margin-top: 6px; font-weight: 700; color: var(--spice-text); }
-.gsn-reset {
-  align-self: flex-start; padding: 8px 16px; border-radius: 999px; border: 0; cursor: pointer;
-  background: var(--spice-highlight); color: var(--spice-text); font: inherit;
+.gsn-colors input, .gsn-ctl > input[type=color] {
+  width: 44px; height: 30px; padding: 0; border: 0; border-radius: 8px; background: none; cursor: pointer;
 }
+.gsn-prev { display: flex; align-items: center; justify-content: center; padding: 14px 0 10px; }
+.gsn-prev-tile {
+  position: relative; width: 220px; height: 88px; border-radius: 12px; cursor: pointer;
+  background: color-mix(in srgb, var(--spice-card) 80%, transparent); display: flex; align-items: center; justify-content: center;
+  color: var(--spice-subtext); font-size: 12px;
+}
+.gsn-prev-tile .gsn-fx { inset: 0; }
+.gsn-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.gsn-foot small { color: var(--spice-subtext); }
+.gsn-reset {
+  padding: 9px 18px; border-radius: 999px; border: 0; cursor: pointer; font: inherit; font-weight: 600;
+  background: var(--spice-highlight); color: var(--spice-text); transition: background 0.15s;
+}
+.gsn-reset:hover { background: color-mix(in srgb, var(--spice-highlight) 70%, var(--spice-button)); }
 `;
   document.head.appendChild(style);
 
@@ -560,29 +613,59 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
     .observe(document.body, { childList: true, subtree: true });
   scanRows();
 
+  let lastTab = "theme";
   function openSettings() {
-    const wrap = document.createElement("div");
-    wrap.className = "gsn-modal";
+    const mk = (tag, cls, text) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    };
+    const wrap = mk("div", "gsn-modal");
+    const tabsBar = mk("div", "gsn-tabs");
+    wrap.appendChild(tabsBar);
 
+    const tabs = {};
+    let panel = null, card = null;
+    const addTab = (id, label) => {
+      const btn = mk("button", "gsn-tab", label);
+      const pan = mk("div", "gsn-panel");
+      btn.addEventListener("click", () => show(id));
+      tabsBar.appendChild(btn);
+      wrap.appendChild(pan);
+      tabs[id] = { btn, pan };
+      panel = pan;
+    };
+    const show = (id) => {
+      lastTab = id;
+      Object.entries(tabs).forEach(([k, t]) => {
+        t.btn.classList.toggle("gsn-on", k === id);
+        t.pan.classList.toggle("gsn-on", k === id);
+      });
+    };
     const sec = (text) => {
-      const d = document.createElement("div");
-      d.className = "gsn-sec";
-      d.textContent = text;
-      wrap.appendChild(d);
+      card = mk("div", "gsn-card");
+      card.appendChild(mk("div", "gsn-sec", text));
+      panel.appendChild(card);
     };
 
-    const row = (label, control, valueEl) => {
-      const r = document.createElement("div");
-      r.className = "gsn-row";
-      const l = document.createElement("label");
-      l.textContent = label;
-      r.append(l, control);
+    let preview = () => {};
+    const commit = () => { save(); apply(); preview(); };
+
+    const row = (label, control, valueEl, hint) => {
+      const r = mk("div", "gsn-row" + (valueEl ? " gsn-has-val" : ""));
+      const l = mk("div", "gsn-lab");
+      l.appendChild(mk("b", "", label));
+      if (hint) l.appendChild(mk("small", "", hint));
+      const c = mk("div", "gsn-ctl");
+      c.appendChild(control);
+      r.append(l, c);
       if (valueEl) r.appendChild(valueEl);
-      wrap.appendChild(r);
+      card.appendChild(r);
       return r;
     };
 
-    const select = (label, key, options) => {
+    const select = (label, key, options, hint) => {
       const s = document.createElement("select");
       options.forEach(([v, t]) => {
         const o = document.createElement("option");
@@ -590,90 +673,112 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
         if (String(cfg[key]) === v) o.selected = true;
         s.appendChild(o);
       });
-      s.addEventListener("change", () => { cfg[key] = s.value; save(); apply(); refreshCustom(); });
-      return row(label, s);
+      s.addEventListener("change", () => { cfg[key] = s.value; commit(); refreshCustom(); });
+      return row(label, s, null, hint);
     };
 
-    const check = (label, key) => {
+    const check = (label, key, hint) => {
       const c = document.createElement("input");
       c.type = "checkbox";
       c.checked = !!cfg[key];
-      c.addEventListener("change", () => { cfg[key] = c.checked; save(); apply(); });
-      return row(label, c);
+      c.addEventListener("change", () => { cfg[key] = c.checked; commit(); });
+      return row(label, c, null, hint);
     };
 
-    const range = (label, key, min, max, step, unit) => {
+    const range = (label, key, min, max, step, unit, hint) => {
       const i = document.createElement("input");
       i.type = "range"; i.min = min; i.max = max; i.step = step; i.value = cfg[key];
-      const v = document.createElement("span");
-      v.className = "gsn-val";
-      v.textContent = cfg[key] + unit;
+      const v = mk("span", "gsn-val", cfg[key] + unit);
       i.addEventListener("input", () => {
         cfg[key] = parseFloat(i.value);
         v.textContent = cfg[key] + unit;
-        save(); apply();
+        commit();
       });
-      return row(label, i, v);
+      return row(label, i, v, hint);
     };
 
-    sec("Theme");
+    // ---------- Theme ----------
+    addTab("theme", "Theme");
+    sec("Shape");
     range("Panel corner radius", "tRadius", 0, 32, 1, " px");
-    range("Cover corner radius", "tRadiusSm", 0, 24, 1, " px");
-    range("Glass opacity", "tPanel", 20, 100, 5, "%");
-    range("Glass blur", "tBlur", 0, 40, 1, " px");
+    range("Cover corner radius", "tRadiusSm", 0, 24, 1, " px", "Album covers, tiles and library rows");
+    sec("Glass and wallpaper");
+    range("Glass opacity", "tPanel", 20, 100, 5, "%", "How solid the panels are");
+    range("Glass blur", "tBlur", 0, 40, 1, " px", "Blur behind the panels; lower it on a weak GPU");
     range("Wallpaper dimming", "tDim", 0, 80, 2, "%");
+    sec("Buttons and hover");
     range("Button ring glow", "tRingGlow", 0, 30, 1, " px");
     range("Ring brightness", "tRingStrength", 0, 100, 2, "%");
     const hc = document.createElement("input");
     hc.type = "color"; hc.value = cfg.tHoverColor;
-    hc.addEventListener("input", () => { cfg.tHoverColor = hc.value; save(); apply(); });
-    row("Hover color", hc);
+    hc.addEventListener("input", () => { cfg.tHoverColor = hc.value; commit(); });
+    row("Hover color", hc, null, "Tint of a tile under the cursor");
     range("Hover color strength", "tHoverAlpha", 0, 80, 2, "%");
 
-    sec("Snake: behavior");
-    select("Mode", "mode", [["hover", "on hover"], ["off", "off"]]);
-    check("Keep ring and flicker", "hold");
-    range("Start delay", "delay", 0, 1000, 10, " ms");
-    range("Mouse speed threshold", "thr", 20, 1500, 10, " px/s");
-    range("Cycle duration", "speed", 0.5, 10, 0.05, " s");
+    // ---------- Snake ----------
+    addTab("snake", "Snake");
+    sec("Preview");
+    const prev = mk("div", "gsn-prev");
+    const tile = mk("div", "gsn-prev-tile", "Hover to replay");
+    prev.appendChild(tile);
+    card.appendChild(prev);
+    preview = () => {
+      tile.querySelectorAll(".gsn-fx").forEach((n) => n.remove());
+      if (cfg.mode !== "hover") return;
+      const fx = { svg: makeSvg() };
+      const el = mk("div", "gsn-fx gsn-snake");
+      el.appendChild(fx.svg);
+      tile.appendChild(el);
+      updateGeometry(fx, { width: 220, height: 88 }, 12);
+    };
+    tile.addEventListener("mouseenter", () => preview());
+    preview();
 
-    sec("Snake: color");
+    sec("Behavior");
+    select("Mode", "mode", [["hover", "On hover"], ["off", "Off"]]);
+    check("Keep ring and flicker", "hold", "After drawing, keep the closed ring glowing while hovering");
+    range("Start delay", "delay", 0, 1000, 10, " ms", "How long the mouse must rest on a tile");
+    range("Mouse speed threshold", "thr", 20, 1500, 10, " px/s", "Faster than this counts as a fly-over");
+    range("Cycle duration", "speed", 0.5, 10, 0.05, " s", "Time to draw the full outline");
+
+    sec("Color");
     select("Scheme", "scheme", Object.keys(SCHEMES).map((k) => [k, k]));
-    const colorsBox = document.createElement("div");
-    colorsBox.className = "gsn-colors";
+    const colorsBox = mk("div", "gsn-colors");
     ["c1", "c2", "c3"].forEach((k) => {
       const c = document.createElement("input");
       c.type = "color"; c.value = cfg[k];
-      c.addEventListener("input", () => { cfg[k] = c.value; save(); apply(); });
+      c.addEventListener("input", () => { cfg[k] = c.value; commit(); });
       colorsBox.appendChild(c);
     });
-    const customRow = row("Custom colors", colorsBox);
+    const customRow = row("Custom colors", colorsBox, null, "Used with the \"Custom\" scheme");
     const refreshCustom = () => { customRow.style.display = cfg.scheme === "Custom" ? "" : "none"; };
     refreshCustom();
-    check("Hue shift", "shift");
-    range("Hue shift period", "hue", 0.5, 10, 0.1, " s");
+    check("Hue shift", "shift", "Slowly rotate the colors");
+    range("Hue shift period", "hue", 0.5, 10, 0.1, " s", "Time for a full color circle");
 
-    sec("Snake: look");
+    sec("Look");
     range("Thickness", "width", 1, 6, 0.5, " px");
     range("Glow brightness", "glow", 0, 100, 5, "%");
     range("Glow blur", "blur", 0, 10, 0.5, " px");
 
-    sec("Snake: flicker");
-    range("Duration", "pulseSpeed", 0.3, 10, 0.05, " s");
+    sec("Flicker");
+    range("Period", "pulseSpeed", 0.3, 10, 0.05, " s", "Time of one brightness pulse");
     range("Min brightness", "pulseMin", 0, 100, 5, "%");
     range("Max brightness", "pulseMax", 100, 250, 5, "%");
 
-    const reset = document.createElement("button");
-    reset.className = "gsn-reset";
-    reset.textContent = "Reset to defaults";
+    // ---------- footer ----------
+    const foot = mk("div", "gsn-foot");
+    const reset = mk("button", "gsn-reset", "Reset to defaults");
     reset.addEventListener("click", () => {
       cfg = Object.assign({}, DEFAULTS);
       save(); apply();
       Spicetify.PopupModal.hide();
       setTimeout(openSettings, 50);
     });
-    wrap.appendChild(reset);
+    foot.append(mk("small", "", "Changes are applied and saved instantly"), reset);
+    wrap.appendChild(foot);
 
+    show(lastTab);
     Spicetify.PopupModal.display({ title: "Graphite — settings", content: wrap, isLarge: true });
   }
 
