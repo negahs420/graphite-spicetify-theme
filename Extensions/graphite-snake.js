@@ -1,5 +1,5 @@
 // NAME: Graphite Snake
-// VERSION: 1.10.94
+// VERSION: 1.10.95
 
 (function graphiteSnake() {
   if (!window.Spicetify || !Spicetify.Menu || !Spicetify.PopupModal || !Spicetify.LocalStorage || !document.body) {
@@ -7,7 +7,7 @@
     return;
   }
 
-  const SCRIPT_VERSION = "1.10.94";
+  const SCRIPT_VERSION = "1.10.95";
   const STORE_KEY = "graphite-snake:settings";
 
   const SCHEMES = {
@@ -153,7 +153,7 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
 }
 .gsn-tab:hover { color: var(--spice-text); }
 .gsn-tab.gsn-on { background: var(--spice-button); color: var(--spice-main); }
-.gsn-panel { display: none; flex-direction: column; gap: 14px; max-height: min(74vh, 820px); overflow-y: auto; padding-right: 6px; }
+.gsn-panel { display: none; flex-direction: column; gap: 14px; max-height: 62vh; overflow-y: auto; padding-right: 6px; }
 /* scrollbar like in the theme: thin (4px), rounded, accent colour */
 .gsn-panel::-webkit-scrollbar { width: 10px; }
 /* no arrow buttons (the little triangles) on the scrollbar */
@@ -794,10 +794,28 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
     Spicetify.PopupModal.display({ title: "Graphite — settings", content: wrap, isLarge: true });
 
     // the snake runs around the settings window itself; it removes itself when the window closes
+    // Only the inner panel scrolls: Spotify's own container must not get a second scrollbar,
+    // so its clipping/height limits are lifted and the panel is sized to fit the window
+    const fit = (dlg) => {
+      const p = tabs[lastTab].pan;
+      const chrome = dlg.getBoundingClientRect().height - p.getBoundingClientRect().height;
+      p.style.maxHeight = Math.max(240, Math.floor(innerHeight * 0.94 - chrome)) + "px";
+    };
     const attach = (tries = 0) => {
       const dlg = wrap.closest(".GenericModal") || wrap.closest('[role="dialog"]');
-      if (dlg) { if (cfg.mode === "hover") makeFx(dlg, "snake"); }
-      else if (tries < 20) setTimeout(() => attach(tries + 1), 50);
+      if (!dlg) { if (tries < 20) setTimeout(() => attach(tries + 1), 50); return; }
+      for (let n = wrap.parentElement; n; n = n.parentElement) {
+        n.style.setProperty("overflow", "visible", "important");
+        n.style.setProperty("max-height", "none", "important");
+        n.style.setProperty("height", "auto", "important");
+        if (n === dlg) break;
+      }
+      fit(dlg);
+      Object.values(tabs).forEach((t) => t.btn.addEventListener("click", () => fit(dlg)));
+      window.addEventListener("resize", function onResize() {
+        if (!dlg.isConnected) window.removeEventListener("resize", onResize); else fit(dlg);
+      });
+      if (cfg.mode === "hover") makeFx(dlg, "snake");
     };
     attach();
   }
