@@ -2,6 +2,16 @@
 
 A dark "glass" theme: blurred translucent panels over a wallpaper, rounded cards, an accent colour, thin auto-hiding scrollbars, and an optional extension that draws a glowing **snake** outline around hovered tiles and adds a settings window.
 
+## Screenshots
+
+![Home page with the snake on a hovered card](screenshots/home-snake.png)
+
+![Library with the snake on a hovered row](screenshots/library-snake.png)
+
+![Ring on a hovered chip](screenshots/chip-ring.png)
+
+![Library playlists with filter chips](screenshots/library-playlists.png)
+
 ## What's inside
 
 | File | Purpose |
