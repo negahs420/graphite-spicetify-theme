@@ -1,5 +1,5 @@
 // NAME: Graphite Snake
-// VERSION: 1.10.93
+// VERSION: 1.10.94
 
 (function graphiteSnake() {
   if (!window.Spicetify || !Spicetify.Menu || !Spicetify.PopupModal || !Spicetify.LocalStorage || !document.body) {
@@ -7,7 +7,7 @@
     return;
   }
 
-  const SCRIPT_VERSION = "1.10.93";
+  const SCRIPT_VERSION = "1.10.94";
   const STORE_KEY = "graphite-snake:settings";
 
   const SCHEMES = {
@@ -156,6 +156,9 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
 .gsn-panel { display: none; flex-direction: column; gap: 14px; max-height: min(74vh, 820px); overflow-y: auto; padding-right: 6px; }
 /* scrollbar like in the theme: thin (4px), rounded, accent colour */
 .gsn-panel::-webkit-scrollbar { width: 10px; }
+/* no arrow buttons (the little triangles) on the scrollbar */
+.gsn-panel::-webkit-scrollbar-button, .gsn-modal ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+.gsn-panel::-webkit-scrollbar-corner { background: transparent; }
 .gsn-panel::-webkit-scrollbar-track { background: transparent; }
 .gsn-panel::-webkit-scrollbar-thumb {
   background: color-mix(in srgb, var(--g-acc, var(--spice-button)) 40%, transparent);
