@@ -1,0 +1,10 @@
+# В репозиторий для публикации попадает только тема (и расширение, которое тема
+# подключает через include в manifest.json). Всё остальное — рабочие файлы.
+/*
+!/.gitignore
+!/Themes/
+!/Extensions/
+!/manifest.json
+!/README.md
+!/LICENSE
+!/preview.png

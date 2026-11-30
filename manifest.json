@@ -1,0 +1,11 @@
+{
+  "name": "Graphite",
+  "description": "Dark glassy theme: blurred panels over a wallpaper, rounded cards, thin scrollbars, and an optional extension with a glowing snake outline on hover and a settings window.",
+  "preview": "preview.png",
+  "readme": "README.md",
+  "usercss": "Themes/Graphite/user.css",
+  "schemes": "Themes/Graphite/color.ini",
+  "include": ["https://negahs420.github.io/graphite-spicetify-theme/Extensions/graphite-snake.js"],
+  "authors": [{ "name": "negahs420", "url": "https://github.com/negahs420" }],
+  "tags": ["dark", "glass"]
+}
