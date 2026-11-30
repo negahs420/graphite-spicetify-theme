@@ -37,8 +37,6 @@ spicetify config extensions graphite-snake.js
 spicetify apply
 ```
 
-Settings: profile menu → **"Graphite: settings"** (corner radii, glass, wallpaper dimming, snake colours and behaviour).
-
 ## Manual installation (Windows, PowerShell)
 
 Run from the repository folder:
@@ -56,6 +54,65 @@ spicetify apply
 ```
 
 > The theme was developed and tested on Linux (Spotify Flatpak). On Windows and macOS the top bar and the window buttons may look different; please report issues.
+
+## Settings
+
+Open the profile menu → **"Graphite: settings"** (needs the extension). The window has two tabs. Every change is applied and saved instantly; **Reset to defaults** restores everything. Settings are stored in Spotify's local storage (`graphite-snake:settings`), so they survive restarts but are per installation.
+
+### Theme tab
+
+| Setting | Range | Default | What it does |
+|---|---|---|---|
+| Panel corner radius | 0–32 px | 24 | Corner radius of the big glass panels |
+| Cover corner radius | 0–24 px | 12 | Album covers, cards, tiles and library rows |
+| Glass opacity | 20–100 % | 75 | How solid the panels are (lower = more wallpaper shows through) |
+| Glass blur | 0–40 px | 28 | Blur behind the panels; lower it on a weak GPU |
+| Wallpaper dimming | 0–80 % | 30 | Darkens the wallpaper |
+| Button ring glow | 0–30 px | 25 | Glow size of the ring on round buttons when hovered |
+| Ring brightness | 0–100 % | 100 | Strength of that ring |
+| Hover color | color | `#7a818c` | Tint of a tile under the cursor |
+| Hover color strength | 0–80 % | 26 | How strong that tint is |
+
+### Snake tab
+
+The tab starts with a **live preview** tile: hover it to replay the snake with the current settings. The window itself is also outlined by the snake.
+
+**Behavior**
+
+| Setting | Range | Default | What it does |
+|---|---|---|---|
+| Mode | On hover / Off | On hover | Turns the snake (and its animations on the progress bars) on or off |
+| Keep ring and flicker | on / off | on | After the outline is drawn, keep the closed ring glowing while the cursor stays on the tile |
+| Start delay | 0–1000 ms | 90 | How long the mouse must rest on a tile before the snake starts |
+| Mouse speed threshold | 20–1500 px/s | 300 | Faster movement counts as a fly-over and does not start the snake |
+| Cycle duration | 0.5–10 s | 1 | Time to draw the full outline |
+
+**Color**
+
+| Setting | Range | Default | What it does |
+|---|---|---|---|
+| Scheme | 14 presets | default | `default`, `Sakura`, `Gold`, `Mono`, `Lavender`, `Mint`, `Dusk`, `Peach`, `Coral`, `Lilac & Mint`, `Amethyst`, `Sapphire`, `Theme accent` (follows the accent colour) and `Custom` |
+| Custom colors | 3 colors | — | Shown only with the `Custom` scheme |
+| Hue shift | on / off | on | Slowly rotates the colors |
+| Hue shift period | 0.5–10 s | 3 | Time for a full color circle |
+
+**Look**
+
+| Setting | Range | Default | What it does |
+|---|---|---|---|
+| Thickness | 1–6 px | 1.5 | Line thickness |
+| Glow brightness | 0–100 % | 85 | Opacity of the glow around the line |
+| Glow blur | 0–10 px | 6 | How soft the glow is |
+
+**Flicker**
+
+| Setting | Range | Default | What it does |
+|---|---|---|---|
+| Period | 0.3–10 s | 5.35 | Time of one brightness pulse |
+| Min brightness | 0–100 % | 25 | Dimmest point of the pulse |
+| Max brightness | 100–250 % | 140 | Brightest point of the pulse |
+
+The snake colours, hue shift, flicker, thickness and glow also drive the line on the **playback and volume bars**, so changing them there changes the bars too.
 
 ## Wallpaper
 
