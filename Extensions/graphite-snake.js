@@ -1,5 +1,5 @@
 // NAME: Graphite Snake
-// VERSION: 1.10.91
+// VERSION: 1.10.92
 
 (function graphiteSnake() {
   if (!window.Spicetify || !Spicetify.Menu || !Spicetify.PopupModal || !Spicetify.LocalStorage || !document.body) {
@@ -7,7 +7,7 @@
     return;
   }
 
-  const SCRIPT_VERSION = "1.10.91";
+  const SCRIPT_VERSION = "1.10.92";
   const STORE_KEY = "graphite-snake:settings";
 
   const SCHEMES = {
@@ -153,7 +153,16 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
 }
 .gsn-tab:hover { color: var(--spice-text); }
 .gsn-tab.gsn-on { background: var(--spice-button); color: var(--spice-main); }
-.gsn-panel { display: none; flex-direction: column; gap: 14px; max-height: 58vh; overflow-y: auto; padding-right: 6px; }
+.gsn-panel { display: none; flex-direction: column; gap: 14px; max-height: min(74vh, 820px); overflow-y: auto; padding-right: 6px; }
+/* scrollbar like in the theme: thin (4px), rounded, accent colour */
+.gsn-panel::-webkit-scrollbar { width: 10px; }
+.gsn-panel::-webkit-scrollbar-track { background: transparent; }
+.gsn-panel::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--g-acc, var(--spice-button)) 40%, transparent);
+  border: 3px solid transparent; background-clip: content-box; border-radius: 999px;
+}
+.gsn-panel::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--g-acc, var(--spice-button)) 70%, transparent); background-clip: content-box; }
+.gsn-panel::-webkit-scrollbar-thumb:active { background: var(--g-acc, var(--spice-button)); background-clip: content-box; }
 .gsn-panel.gsn-on { display: flex; }
 .gsn-card {
   display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 12px; border-radius: 14px;
