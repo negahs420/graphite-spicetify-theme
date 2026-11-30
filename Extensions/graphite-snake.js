@@ -1,5 +1,5 @@
 // NAME: Graphite Snake
-// VERSION: 1.10.92
+// VERSION: 1.10.93
 
 (function graphiteSnake() {
   if (!window.Spicetify || !Spicetify.Menu || !Spicetify.PopupModal || !Spicetify.LocalStorage || !document.body) {
@@ -7,7 +7,7 @@
     return;
   }
 
-  const SCRIPT_VERSION = "1.10.92";
+  const SCRIPT_VERSION = "1.10.93";
   const STORE_KEY = "graphite-snake:settings";
 
   const SCHEMES = {
@@ -789,6 +789,14 @@ html.gsn-autohide .os-scrollbar:active { opacity: 1; transition: opacity 0.015s 
 
     show(lastTab);
     Spicetify.PopupModal.display({ title: "Graphite — settings", content: wrap, isLarge: true });
+
+    // the snake runs around the settings window itself; it removes itself when the window closes
+    const attach = (tries = 0) => {
+      const dlg = wrap.closest(".GenericModal") || wrap.closest('[role="dialog"]');
+      if (dlg) { if (cfg.mode === "hover") makeFx(dlg, "snake"); }
+      else if (tries < 20) setTimeout(() => attach(tries + 1), 50);
+    };
+    attach();
   }
 
   new Spicetify.Menu.Item("Graphite: settings", false, openSettings).register();
