@@ -4,6 +4,8 @@ A dark "glass" theme: blurred translucent panels over a wallpaper, rounded cards
 
 ## Screenshots
 
+![Settings window with the snake around it](screenshots/settings-window.png)
+
 ![Home page with the snake on a hovered card](screenshots/home-snake.png)
 
 ![Library with the snake on a hovered row](screenshots/library-snake.png)
@@ -58,6 +60,8 @@ spicetify apply
 ## Settings
 
 Open the profile menu → **"Graphite: settings"** (needs the extension). The window has two tabs. Every change is applied and saved instantly; **Reset to defaults** restores everything. Settings are stored in Spotify's local storage (`graphite-snake:settings`), so they survive restarts but are per installation.
+
+![Settings window with the snake around it](screenshots/settings-window.png)
 
 ### Theme tab
 
