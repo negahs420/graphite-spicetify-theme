@@ -39,6 +39,8 @@ spicetify config extensions graphite-snake.js
 spicetify apply
 ```
 
+Settings: see [Settings](#settings) below.
+
 ## Manual installation (Windows, PowerShell)
 
 Run from the repository folder:
@@ -61,14 +63,12 @@ spicetify apply
 
 Open the profile menu → **"Graphite: settings"** (needs the extension). The window has two tabs. Every change is applied and saved instantly; **Reset to defaults** restores everything. Settings are stored in Spotify's local storage (`graphite-snake:settings`), so they survive restarts but are per installation.
 
-![Settings window with the snake around it](screenshots/settings-window.png)
-
 ### Theme tab
 
 | Setting | Range | Default | What it does |
 |---|---|---|---|
 | Panel corner radius | 0–32 px | 24 | Corner radius of the big glass panels |
-| Cover corner radius | 0–24 px | 12 | Album covers, cards, tiles and library rows |
+| Cover corner radius | 0–24 px | 12 | Album covers, tiles and library rows |
 | Glass opacity | 20–100 % | 75 | How solid the panels are (lower = more wallpaper shows through) |
 | Glass blur | 0–40 px | 28 | Blur behind the panels; lower it on a weak GPU |
 | Wallpaper dimming | 0–80 % | 30 | Darkens the wallpaper |
