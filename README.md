@@ -1,21 +1,19 @@
-# Graphite — тема Spicetify для Spotify
+# Graphite — a Spicetify theme for Spotify
 
-Тёмная «стеклянная» тема: размытые полупрозрачные панели поверх обоев, скруглённые карточки, акцентный цвет, тонкие полосы прокрутки и расширение с эффектом **змейки** (светящийся контур по периметру карточки при наведении) и окном настроек.
+A dark "glass" theme: blurred translucent panels over a wallpaper, rounded cards, an accent colour, thin auto-hiding scrollbars, and an optional extension that draws a glowing **snake** outline around hovered tiles and adds a settings window.
 
-*English: a dark glassy Spicetify theme with wallpaper, rounded cards, an accent colour, thin auto-hiding scrollbars and an optional extension that draws a glowing "snake" outline around hovered tiles, with a settings window.*
+## What's inside
 
-## Что внутри
-
-| Файл | Назначение |
+| File | Purpose |
 |---|---|
-| `Themes/Graphite/user.css` | стили темы |
-| `Themes/Graphite/color.ini` | цветовые схемы (`graphite`, `dawn`, `frost`) |
-| `Themes/Graphite/assets/wallpaper.jpg` | обои (см. ниже) |
-| `Extensions/graphite-snake.js` | змейка, тени и кольца при наведении, окно «Graphite: настройки» |
+| `Themes/Graphite/user.css` | theme styles |
+| `Themes/Graphite/color.ini` | colour schemes (`graphite`, `dawn`, `frost`) |
+| `Themes/Graphite/assets/wallpaper.jpg` | wallpaper (see below) |
+| `Extensions/graphite-snake.js` | snake, shadows and rings on hover, the "Graphite: settings" window |
 
-Тема работает и без расширения, но тогда не будет змейки, колец у чипов и окна настроек.
+The theme works without the extension, but then there is no snake, no rings on chips and no settings window.
 
-## Установка вручную
+## Manual installation
 
 ```bash
 CFG="${SPICETIFY_CONFIG:-$HOME/.config/spicetify}"
@@ -29,33 +27,33 @@ spicetify config extensions graphite-snake.js
 spicetify apply
 ```
 
-Настройки: меню профиля → **«Graphite: настройки»** (скругления, стекло, затемнение обоев, цвета и поведение змейки).
+Settings: profile menu → **"Graphite: settings"** (corner radii, glass, wallpaper dimming, snake colours and behaviour).
 
-## Обои
+## Wallpaper
 
-Файл `Themes/Graphite/assets/wallpaper.jpg` подключён в `user.css` как `./wallpaper.jpg`. Spicetify при `overwrite_assets 1` копирует содержимое папки `assets` в корень интерфейса Spotify, поэтому путь именно такой.
+`Themes/Graphite/assets/wallpaper.jpg` is referenced from `user.css` as `./wallpaper.jpg`. With `overwrite_assets 1`, Spicetify copies the contents of the `assets` folder into the root of the Spotify UI, which is why the path looks like that.
 
-**Как это рисуется**
-- Сама картинка показывается по центру целиком (`contain`, без обрезки).
-- Поля по краям окна, куда картинка не доходит, заполняются **той же картинкой**, растянутой и сильно размытой (`blur(40px)`), поэтому незаполненных полос нет при любом размере окна.
-- Сверху картинка затемняется. Степень затемнения регулируется в настройках («Затемнение обоев»).
+**How it is drawn**
+- The image itself is shown centred and whole (`contain`, no cropping).
+- The margins around the window that the image does not reach are filled with **the same image**, stretched and heavily blurred (`blur(40px)`), so there are no empty bars at any window size.
+- The image is dimmed on top. The amount is adjustable in the settings ("Wallpaper dimming").
 
-**Как заменить на свою**
-1. Положите свою картинку как `Themes/Graphite/assets/wallpaper.jpg` (имя и формат `.jpg` должны остаться прежними; подойдёт любое разрешение, лучше около 1920×1080).
-2. Выполните `spicetify apply`.
+**How to replace it with your own**
+1. Put your image at `Themes/Graphite/assets/wallpaper.jpg` (keep the name and the `.jpg` format; any resolution works, around 1920×1080 is best).
+2. Run `spicetify apply`.
 
-**Если обои не показываются**
-- Проверьте, что включено `overwrite_assets 1` (`spicetify config overwrite_assets 1`) и что файл лежит в `assets` рядом с `user.css`.
-- При установке **через Marketplace** локальные картинки темы, вероятно, не копируются: в документации Marketplace про это ничего не сказано, и автор темы это не проверял. В таком случае положите `wallpaper.jpg` вручную в папку темы (`~/.config/spicetify/Themes/Graphite/assets/`) и выполните `spicetify apply`, либо поставьте тему вручную (см. выше). Без картинки тема не ломается: остаётся тёмный фон панелей.
+**If the wallpaper does not show up**
+- Make sure `overwrite_assets 1` is enabled (`spicetify config overwrite_assets 1`) and that the file is in `assets` next to `user.css`.
+- When installing **through the Marketplace**, local theme images are probably not copied: the Marketplace documentation says nothing about this and it has not been verified by the author. In that case put `wallpaper.jpg` into the theme folder manually (`~/.config/spicetify/Themes/Graphite/assets/`) and run `spicetify apply`, or install the theme manually (see above). Without the image the theme does not break: you simply get the dark panel background.
 
-**Авторские права на обои**
-Картинка обоев **не входит в лицензию темы** (MIT относится только к коду и стилям). Автор и источник включённой картинки: *\<укажите автора, источник и лицензию картинки\>*. Если вы распространяете тему дальше, убедитесь, что у вас есть право на файл, или замените его своей картинкой (или картинкой со свободной лицензией).
+**Wallpaper copyright**
+The wallpaper image is **not covered by the theme license** (MIT applies to code and styles only). Author, source and license of the bundled image: *\<author, source and license of the image\>*. If you redistribute the theme, make sure you have the right to use the file, or replace it with your own image (or one under a free license).
 
-## Шрифт
+## Font
 
-Тема использует шрифт Inter. По умолчанию он подключается с Google Fonts (первая строка `user.css`), то есть при запуске Spotify выполняется запрос к серверам Google. Без сети подставится системный шрифт (`system-ui`).
+The theme uses the Inter font. By default it is loaded from Google Fonts (the first line of `user.css`), so Spotify makes a request to Google's servers on start. Without a network connection a system font (`system-ui`) is used.
 
-## Автор и лицензия
+## Author and license
 
-Автор темы и расширения: [negahs420](https://github.com/negahs420).
-Код и стили — лицензия MIT, см. файл `LICENSE` (обои — отдельно, см. выше).
+Author of the theme and extension: [negahs420](https://github.com/negahs420).
+Code and styles are MIT licensed, see `LICENSE` (the wallpaper is separate, see above).

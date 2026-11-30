@@ -1,5 +1,5 @@
-# В репозиторий для публикации попадает только тема (и расширение, которое тема
-# подключает через include в manifest.json). Всё остальное — рабочие файлы.
+# Only the theme (and the extension it pulls in via "include" in manifest.json)
+# is published. Everything else is a working file.
 /*
 !/.gitignore
 !/Themes/
